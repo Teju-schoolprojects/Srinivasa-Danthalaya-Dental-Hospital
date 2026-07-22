@@ -7,11 +7,10 @@ const PORT = process.env.PORT || 3000;
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
-// Serve static files from the 'public' directory
-app.use(express.static(path.join(__dirname, 'public')));
+// Serve static files from the root directory
+app.use(express.static(__dirname));
 
 // Serve the workspace root screenshots and video from a specific static mount
-// this allows public/index.html to reference images via /media/Screenshot...
 app.use('/media', express.static(__dirname));
 
 // Appointment booking endpoint
@@ -44,7 +43,7 @@ app.post('/api/book-appointment', (req, res) => {
 
 // Fallback all non-API routing to index.html
 app.get('*', (req, res) => {
-  res.sendFile(path.join(__dirname, 'public', 'index.html'));
+  res.sendFile(path.join(__dirname, 'index.html'));
 });
 
 app.listen(PORT, () => {
