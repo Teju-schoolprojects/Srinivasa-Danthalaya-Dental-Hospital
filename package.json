@@ -1,0 +1,13 @@
+{
+  "name": "srinivasa-danthalaya-dental-hospital",
+  "version": "1.0.0",
+  "description": "Premium Website for Srinivasa Danthalaya Dental Hospital",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}
