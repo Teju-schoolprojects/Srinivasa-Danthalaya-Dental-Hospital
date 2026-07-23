@@ -1,28 +1,28 @@
 /* Define design tokens and CSS variables */
 :root {
-  --color-primary: #14B8A6; /* Primary Button */
-  --color-primary-dark: #0F766E; /* Button Hover */
+  --color-primary: #0d9488; /* Deep clinical teal */
+  --color-primary-dark: #0f766e;
   --color-primary-light: #2dd4bf;
   --color-accent: #d97706; /* Premium Gold/Bronze */
   --color-accent-light: #f59e0b;
-  --color-dark: #123B5D; /* Headings: Deep Navy */
-  --color-dark-muted: #4B5563; /* Body Text: Cool Gray */
-  --color-light: #DFF8FF; /* Part of Page Background */
+  --color-dark: #0b1329; /* Title text color: Deep Navy */
+  --color-dark-muted: #1e293b; /* Paragraph text color: Deep Navy/Slate */
+  --color-light: #ccfbf1; /* Soothing light pastel teal/blue */
   --color-white: #ffffff; /* Clean white */
   --color-error: #ef4444;
   
   /* Semantic background variables for Light Theme */
-  --color-body-bg: linear-gradient(135deg, #DFF8FF 0%, #E8FFF7 100%);
-  --color-card-bg: rgba(255, 255, 255, 0.65);
-  --color-section-alt-bg: transparent; /* Transparent so body gradient shows through */
+  --color-body-bg: #ccfbf1; /* Soothing light pastel teal/blue background */
+  --color-card-bg: #ffffff; /* Clean white cards */
+  --color-section-alt-bg: #afeee6; /* Slightly deeper pastel teal for section alternations */
   
   --font-sans: 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-serif: 'Playfair Display', Georgia, serif;
   --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  --box-shadow-md: 0 8px 32px 0 rgba(18, 59, 93, 0.08);
-  --box-shadow-lg: 0 10px 40px -10px rgba(18, 59, 93, 0.15);
-  --box-shadow-glow: 0 0 20px rgba(20, 184, 166, 0.2);
-  --border-radius: 20px;
+  --box-shadow-md: 0 4px 20px -2px rgba(13, 148, 136, 0.08);
+  --box-shadow-lg: 0 10px 30px -4px rgba(13, 148, 136, 0.15);
+  --box-shadow-glow: 0 0 20px rgba(13, 148, 136, 0.15);
+  --border-radius: 12px;
 }
 
 /* Reset and base styles */
@@ -38,7 +38,7 @@ html {
 
 body {
   font-family: var(--font-sans);
-  background: var(--color-body-bg) fixed;
+  background-color: var(--color-body-bg);
   color: var(--color-dark-muted);
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
@@ -165,10 +165,10 @@ img {
   left: 0;
   width: 100%;
   z-index: 100;
-  background-color: #0B4F6C; /* Deep Teal-Blue Navbar */
+  background-color: rgba(255, 255, 255, 0.85);
   backdrop-filter: blur(12px);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-  box-shadow: 0 4px 20px rgba(11, 79, 108, 0.15);
+  border-bottom: 1px solid rgba(13, 148, 136, 0.1);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
   transition: var(--transition-smooth);
 }
 
@@ -205,14 +205,14 @@ img {
 .brand-title {
   font-weight: 700;
   font-size: 1.15rem;
-  color: #ffffff; /* White title on dark navbar */
+  color: var(--color-dark);
   letter-spacing: 0.02em;
   line-height: 1.1;
 }
 
 .brand-subtitle {
   font-size: 0.72rem;
-  color: var(--color-primary-light); /* Light teal subtitle */
+  color: var(--color-primary);
   font-weight: 600;
   letter-spacing: 0.25em;
   line-height: 1.1;
@@ -228,12 +228,11 @@ img {
 .nav-item {
   font-weight: 500;
   font-size: 0.95rem;
-  color: rgba(255, 255, 255, 0.85); /* Light navigation links */
+  color: var(--color-dark-muted);
 }
 
 .nav-item:hover {
-  color: #ffffff; /* Glow white on hover */
-  text-shadow: 0 0 8px rgba(255, 255, 255, 0.4);
+  color: var(--color-primary);
 }
 
 /* Mobile Hamburger button */
@@ -253,7 +252,7 @@ img {
   display: block;
   width: 100%;
   height: 2px;
-  background-color: #ffffff; /* White spans on dark navbar */
+  background-color: var(--color-dark);
   border-radius: 2px;
   transition: var(--transition-smooth);
 }
@@ -309,15 +308,30 @@ img {
   display: flex;
   align-items: center;
   overflow: hidden;
-  background: linear-gradient(135deg, #CFFAFE, #ECFDF5); /* User Specified Hero Background */
+  background-color: #000000; /* Deep black background */
 }
 
 .hero-bg-video {
-  display: none; /* Hide background video to use clean gradient */
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+  pointer-events: none;
+  filter: contrast(1.15) brightness(0.85); /* Enhance sharpness and clear colors of the video */
 }
 
 .hero-overlay {
-  display: none; /* Hide overlay tint */
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(11, 19, 41, 0.65); /* Sophisticated dark navy-black tint overlay */
+  z-index: 1;
+  pointer-events: none;
 }
 
 
@@ -345,31 +359,25 @@ img {
   display: flex;
   flex-direction: column;
   align-items: center;
-  background-color: var(--color-card-bg); /* Glassmorphism card style */
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  padding: 48px 32px;
-  border-radius: var(--border-radius);
-  border: 1px solid rgba(255, 255, 255, 0.45);
-  box-shadow: var(--box-shadow-md);
   animation: fadeIn 0.8s ease-out forwards;
 }
 
 .hero-stars {
   color: #fbbf24; /* Premium gold stars */
   font-size: 2.2rem;
-  margin-bottom: 20px;
+  margin-bottom: 24px;
   letter-spacing: 0.12em;
-  text-shadow: 0 2px 10px rgba(251, 191, 36, 0.2);
+  text-shadow: 0 2px 10px rgba(251, 191, 36, 0.35);
 }
 
 .hero-quote {
   font-family: var(--font-serif);
-  font-size: 2.1rem;
-  font-weight: 600;
-  line-height: 1.4;
-  color: var(--color-dark); /* Headings: Deep Navy */
+  font-size: 2.35rem;
+  font-weight: 500;
+  line-height: 1.35;
+  color: #ffffff;
   margin-bottom: 24px;
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.7);
   font-style: italic;
 }
 
@@ -377,21 +385,21 @@ img {
   display: flex;
   flex-direction: column;
   gap: 4px;
-  margin-bottom: 28px;
+  margin-bottom: 36px;
 }
 
 .hero-author {
   font-family: var(--font-sans);
-  font-size: 1.2rem;
+  font-size: 1.25rem;
   font-weight: 700;
-  color: var(--color-primary); /* Primary Teal */
+  color: #2dd4bf; /* Bright teal accent */
   text-transform: uppercase;
   letter-spacing: 0.08em;
 }
 
 .hero-date {
-  font-size: 0.9rem;
-  color: var(--color-dark-muted); /* Body text: Cool Gray */
+  font-size: 0.92rem;
+  color: #cbd5e1;
   font-weight: 500;
 }
 
@@ -488,7 +496,7 @@ img {
 
 /* About Section Centered Layout */
 .about-section {
-  background-color: transparent;
+  background-color: var(--color-body-bg);
 }
 
 .about-layout-centered {
@@ -548,7 +556,7 @@ img {
 
 /* Services section */
 .services-section {
-  background-color: transparent;
+  background-color: var(--color-section-alt-bg);
 }
 
 .services-grid {
@@ -559,11 +567,7 @@ img {
 
 .service-card {
   padding: 48px;
-  border-radius: var(--border-radius);
-  background-color: var(--color-card-bg);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 20px;
   box-shadow: var(--box-shadow-md);
   transition: var(--transition-smooth);
 }
@@ -574,9 +578,9 @@ img {
 }
 
 .dark-card {
-  background-color: var(--color-card-bg);
+  background-color: var(--color-section-alt-bg);
   color: var(--color-dark-muted);
-  border: 1px solid rgba(13, 79, 108, 0.2);
+  border: 1px solid rgba(13, 148, 136, 0.15);
 }
 
 .dark-card .card-title {
@@ -590,9 +594,7 @@ img {
 .highlight-card {
   background-color: var(--color-card-bg);
   border-top: 6px solid var(--color-primary);
-  border-left: 1px solid rgba(20, 184, 166, 0.15);
-  border-right: 1px solid rgba(20, 184, 166, 0.15);
-  border-bottom: 1px solid rgba(20, 184, 166, 0.15);
+  border: 1px solid rgba(13, 148, 136, 0.15);
 }
 
 .highlight-card .card-title {
@@ -714,7 +716,7 @@ img {
 
 
 .doctors-section {
-  background-color: transparent;
+  background-color: var(--color-body-bg);
 }
 
 .doctors-grid {
@@ -726,10 +728,8 @@ img {
 
 .doctor-card {
   background-color: var(--color-card-bg);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.45);
-  border-radius: var(--border-radius);
+  border: 1px solid rgba(13, 148, 136, 0.12);
+  border-radius: 20px;
   overflow: hidden;
   box-shadow: var(--box-shadow-md);
   display: flex;
@@ -860,7 +860,7 @@ img {
 }
 
 .gallery-section {
-  background-color: transparent;
+  background-color: var(--color-section-alt-bg);
   overflow: hidden;
 }
 
@@ -1056,7 +1056,7 @@ img {
 }
 
 .reviews-section {
-  background-color: transparent;
+  background-color: var(--color-body-bg);
 }
 
 .slider-wrapper {
@@ -1088,10 +1088,8 @@ img {
 
 .review-card {
   background-color: var(--color-card-bg);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.45);
-  border-radius: var(--border-radius);
+  border: 1px solid rgba(13, 148, 136, 0.12);
+  border-radius: 20px;
   padding: 48px;
   box-shadow: var(--box-shadow-md);
   text-align: center;
@@ -1236,13 +1234,11 @@ img {
 .booking-card-wrapper {
   position: relative;
   background-color: var(--color-card-bg);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border-radius: var(--border-radius);
+  border-radius: 20px;
   padding: 40px;
   color: var(--color-dark-muted);
-  box-shadow: 0 15px 40px -10px rgba(18, 59, 93, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.45);
+  box-shadow: 0 15px 40px -10px rgba(13, 148, 136, 0.1);
+  border: 1px solid rgba(13, 148, 136, 0.12);
 }
 
 .form-title {
@@ -1367,7 +1363,7 @@ img {
 
 /* Contact and map section */
 .contact-section {
-  background-color: transparent;
+  background-color: var(--color-section-alt-bg);
 }
 
 .contact-layout {
@@ -1424,10 +1420,8 @@ img {
 
 .map-embed-wrapper {
   background-color: var(--color-card-bg);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.45);
-  border-radius: var(--border-radius);
+  border: 1px solid rgba(13, 148, 136, 0.12);
+  border-radius: 20px;
   padding: 12px;
   box-shadow: var(--box-shadow-md);
   display: flex;
