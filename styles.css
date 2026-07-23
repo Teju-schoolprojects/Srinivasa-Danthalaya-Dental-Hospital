@@ -12,9 +12,9 @@
   --color-error: #ef4444;
   
   /* Semantic background variables for Light Theme */
-  --color-body-bg: #ccfbf1; /* Soothing light pastel teal/blue background */
+  --color-body-bg: linear-gradient(135deg, #E6F7FF 0%, #DFFAF3 100%); /* Light Teal/Blue Gradient */
   --color-card-bg: #ffffff; /* Clean white cards */
-  --color-section-alt-bg: #afeee6; /* Slightly deeper pastel teal for section alternations */
+  --color-section-alt-bg: transparent; /* Transparent so body gradient shows through */
   
   --font-sans: 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-serif: 'Playfair Display', Georgia, serif;
@@ -38,7 +38,7 @@ html {
 
 body {
   font-family: var(--font-sans);
-  background-color: var(--color-body-bg);
+  background: var(--color-body-bg) fixed;
   color: var(--color-dark-muted);
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
@@ -496,7 +496,7 @@ img {
 
 /* About Section Centered Layout */
 .about-section {
-  background-color: var(--color-body-bg);
+  background-color: transparent;
 }
 
 .about-layout-centered {
@@ -716,7 +716,7 @@ img {
 
 
 .doctors-section {
-  background-color: var(--color-body-bg);
+  background-color: transparent;
 }
 
 .doctors-grid {
@@ -1056,7 +1056,7 @@ img {
 }
 
 .reviews-section {
-  background-color: var(--color-body-bg);
+  background-color: transparent;
 }
 
 .slider-wrapper {
